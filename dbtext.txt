@@ -1,0 +1,73 @@
+CREATE TABLE book (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    author VARCHAR(255) NOT NULL,
+    year INT NOT NULL CHECK (year >= 1000 AND year <= EXTRACT(YEAR FROM CURRENT_DATE)::INT),
+    created_year INT DEFAULT (EXTRACT(YEAR FROM CURRENT_DATE))::INT
+)
+
+select * from book where title='Harry'
+
+select * from book
+
+insert into book (title,author,year) values('Harry','john','2002')
+
+UPDATE book SET title = 'Clean Code Revised',author='mark',year='2020' WHERE id = 1;
+
+
+DELETE FROM book WHERE id = 2;
+
+CREATE TABLE users (
+    username VARCHAR(50) PRIMARY KEY,
+    password VARCHAR(255) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL
+);
+
+insert into users values('milton','nana','milton@gmail.com')
+
+ALTER TABLE book
+ADD COLUMN description TEXT,
+ADD COLUMN imageURL VARCHAR(255),
+ADD COLUMN rate DECIMAL(3,2),
+ADD COLUMN count INT;
+
+insert into book(title,author,year,imageURL) values('pirate','james',2003,'sssss')
+
+
+ALTER TABLE book
+ADD COLUMN longdescription TEXT;
+
+
+insert into book(title,author,year,imageURL,description,rate,count,longdescription) values('title','author',2003,'imageurl','description',rate Eg 3.11,2,'log description')
+
+
+
+INSERT INTO book (id, title, author, year, imageURL, description, rate, count, longdescription) 
+VALUES (1, 'The Silent Patient', 'Alex Michaelides', 2019, 'https://example.com/silent.jpg', 'A gripping psychological thriller.', 4.2, 1587, 'A woman’s act of violence against her husband—and her refusal to speak—transforms her life and the lives of everyone around her.');
+
+INSERT INTO book (id, title, author, year, imageURL, description, rate, count, longdescription) 
+VALUES (2, 'Educated', 'Tara Westover', 2018, 'https://example.com/educated.jpg', 'A memoir of transformation and self-invention.', 4.6, 2431, 'Tara was seventeen when she first set foot in a classroom. Her journey is a story of fierce family loyalty and the grief that comes with severing ties.');
+
+INSERT INTO book (id, title, author, year, imageURL, description, rate, count, longdescription) 
+VALUES (3, 'The Midnight Library', 'Matt Haig', 2020, 'https://example.com/midnight.jpg', 'A novel about all the choices that go into a life well lived.', 4.3, 1892, 'Between life and death there is a library, and within that library, the shelves go on forever.');
+
+INSERT INTO book (id, title, author, year, imageURL, description, rate, count, longdescription) 
+VALUES (4, 'Where the Crawdads Sing', 'Delia Owens', 2018, 'https://example.com/crawdads.jpg', 'A mystery and coming-of-age story set in the marshlands.', 4.7, 3056, 'Kya Clark is the mysterious "Marsh Girl" who survived alone in the wild for years. But her quiet life is shattered when a murder is linked to her.');
+
+INSERT INTO book (id, title, author, year, imageURL, description, rate, count, longdescription) 
+VALUES (5, 'Atomic Habits', 'James Clear', 2018, 'https://example.com/atomic.jpg', 'An easy & proven way to build good habits and break bad ones.', 4.8, 4122, 'No matter your goals, Atomic Habits offers a proven framework for improving every day.');
+
+INSERT INTO book (id, title, author, year, imageURL, description, rate, count, longdescription) 
+VALUES (6, 'Dune', 'Frank Herbert', 1965, 'https://example.com/dune.jpg', 'Science fiction masterpiece of political intrigue and mysticism.', 4.5, 2100, 'Set in the distant future amidst a huge interstellar empire, Dune tells the story of Paul Atreides as he navigates a world of betrayal, prophecy, and war.');
+
+INSERT INTO book (id, title, author, year, imageURL, description, rate, count, longdescription) 
+VALUES (7, 'The Alchemist', 'Paulo Coelho', 1988, 'https://example.com/alchemist.jpg', 'A fable about following your dream.', 4.4, 3621, 'Santiago’s journey teaches us about listening to our hearts and following our dreams.');
+
+INSERT INTO book (id, title, author, year, imageURL, description, rate, count, longdescription) 
+VALUES (8, 'The Power of Now', 'Eckhart Tolle', 1997, 'https://example.com/now.jpg', 'Spiritual enlightenment and living in the present.', 4.6, 1980, 'Tolle’s guide explores presence, consciousness, and finding peace in the now.');
+
+INSERT INTO book (id, title, author, year, imageURL, description, rate, count, longdescription) 
+VALUES (9, '1984', 'George Orwell', 1949, 'https://example.com/1984.jpg', 'A dystopian novel about surveillance and totalitarianism.', 4.7, 3920, 'Winston Smith wrestles with oppression in Oceania—a place where the Party scrutinizes human actions with ever-watchful Big Brother.');
+
+INSERT INTO book (id, title, author, year, imageURL, description, rate, count, longdescription) 
+VALUES (10, 'Sapiens', 'Yuval Noah Harari', 2011, 'https://example.com/sapiens.jpg', 'A brief history of humankind.', 4.7, 2789, 'Sapiens explores how Homo sapiens came to dominate the Earth and the ways in which we’ve evolved socially, culturally, and cognitively.');
